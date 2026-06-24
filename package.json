@@ -1,0 +1,18 @@
+{
+  "name": "rag-qdrant-app",
+  "version": "1.0.0",
+  "description": "Recursive chunking + OpenAI embeddings + Qdrant RAG demo",
+  "main": "src/ingest.js",
+  "type": "module",
+  "scripts": {
+    "ingest": "node src/ingest.js",
+    "query": "node src/query.js"
+  },
+  "dependencies": {
+    "@langchain/textsplitters": "^0.1.0",
+    "@qdrant/js-client-rest": "^1.11.0",
+    "dotenv": "^16.4.5",
+    "openai": "^4.60.0",
+    "uuid": "^9.0.1"
+  }
+}

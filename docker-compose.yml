@@ -1,0 +1,30 @@
+version: "3.8"
+
+services:
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: qdrant
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant_storage:/qdrant/storage
+
+  app:
+    build: .
+    container_name: rag-app
+    depends_on:
+      - qdrant
+    env_file:
+      - .env
+    environment:
+      - QDRANT_URL=http://qdrant:6333
+    volumes:
+      - ./data:/app/data
+      - ./src:/app/src
+    # Default command runs ingest. Override at runtime to query instead, e.g.:
+    #   docker compose run app node src/query.js "what is deep learning?"
+    command: ["node", "src/ingest.js"]
+
+volumes:
+  qdrant_storage:
