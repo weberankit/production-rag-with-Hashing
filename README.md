@@ -209,7 +209,13 @@ So:
 
 ```txt
 QDRANT_URL=http://localhost:6333
+
+# 3. Run
+
+```bash
+node src/ingest.js
+# data embedding
+
+node src/query.js "what is retrieval augmented generation?"
+# searching
 ```
-# 3 .
-node src/ingest.js --- data embedding
-node src/query.js "what is retrieval augmented generation?" -----searching  
